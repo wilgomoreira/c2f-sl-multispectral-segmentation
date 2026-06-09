@@ -1,0 +1,57 @@
+experiment:
+  name: fp_smoothing
+
+runtime:
+  seed: 42
+  device: auto  # options: auto, cpu, cuda
+  num_workers: 4
+  pin_memory: true
+  deterministic: true
+  reuse_teacher_checkpoint: true
+
+dataset:
+  base_path: /mnt/0D6BEAD6291820B7/Wilgo/Datasets/greenal_split
+  # example values: qbaixo, esac, valdoeiro
+  dataset_names:
+    - esac
+  max_channels: 5
+  image_size: 224
+  binarize_masks: true
+
+model:
+  name: resnet34  # active option
+  pretrained: true
+
+calibration:
+  method: isotonic  # options: raw, temperature, platt, isotonic
+  max_calibration_samples: 100000
+  temperature_min: 0.5
+  temperature_max: 3.0
+  temperature_steps: 30
+  ece_bins: 15
+
+distillation:
+  teacher_epochs: 50
+  student_epochs: 50
+  batch_size: 8
+  learning_rate: 0.0001
+  scheduler_factor: 0.5
+  scheduler_patience: 5
+  gradient_clip_norm: 1.0
+
+fp_smoothing:
+  enabled: true
+  auto_select: true
+  selection_metric: f1
+  fp_threshold: 0.7
+  smoothing_alpha: 0.5
+  fp_threshold_grid: [0.8, 0.9]
+  smoothing_alpha_grid: [0.1, 0.2]
+  target_value: 0.5
+
+output:
+  experiment_name: fp_smoothing
+  results_dir: results
+  checkpoints_dir: checkpoints
+  splits_dir: splits
+  logs_dir: logs

@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+
+# Generated experiment artifacts
+checkpoints/
+logs/
+results/
+soft_labels/
+splits/
+
+# Large local documents and scratch files
+*.pdf
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/

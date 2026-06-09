@@ -1,0 +1,7 @@
+numpy
+PyYAML
+scikit-learn
+tifffile
+torch
+torchvision
+tqdm

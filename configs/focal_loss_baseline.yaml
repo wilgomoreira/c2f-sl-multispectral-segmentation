@@ -1,0 +1,21 @@
+experiment:
+  name: focal_loss_baseline
+
+focal_loss:
+  alpha_grid: [0.25]
+  gamma_grid: [2.0]
+
+dataset:
+  dataset_names: [qbaixo, valdoeiro]
+
+runtime:
+  reuse_teacher_checkpoint: true
+
+distillation:
+  teacher_epochs: 50
+  student_epochs: 50
+  batch_size: 8
+  learning_rate: 0.0001
+  scheduler_factor: 0.5
+  scheduler_patience: 5
+  gradient_clip_norm: 1.0
