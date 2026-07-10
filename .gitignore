@@ -19,6 +19,21 @@ results/
 soft_labels/
 splits/
 
+# Local submission/review scratch files
+error.txt
+reviewer_*.tex
+reviewer_*.md
+*_reportPDF.pdf
+ICIST*.pdf
+ICIST_*.pdf
+scripts/reexport_png_figures_for_ieee.py
+
+# Keep only lightweight README figures in version control
+figures/*
+!figures/
+!figures/temperature_scaling_fitted_effect.png
+!figures/qbaixo_qualitative_comparison_two_examples.png
+
 # Large local documents and scratch files
 *.pdf
 *.pt
