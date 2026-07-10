@@ -19,6 +19,12 @@ results/
 soft_labels/
 splits/
 
+# Local datasets
+data/
+dataset/
+datasets/
+greenal_split/
+
 # Local submission/review scratch files
 error.txt
 reviewer_*.tex

@@ -70,8 +70,15 @@ running the experiments.
 
 ## Dataset Layout
 
-The datasets are not included in this repository. Set the local dataset root in
-the configuration file:
+The datasets are not included in this repository. The vineyard data used in the
+paper are derived from the **GREEN AI** dataset released with the original
+vineyard segmentation study:
+
+> Cybonic, **DL_vineyard_segmentation_study**  
+> https://github.com/Cybonic/DL_vineyard_segmentation_study
+
+After preparing the tiles locally, set the dataset root in the configuration
+file:
 
 ```yaml
 dataset:
